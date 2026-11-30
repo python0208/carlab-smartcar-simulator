@@ -6,7 +6,7 @@
 
 ## 学生：下载后部署
 
-**请从 [Releases](https://github.com/python0208/carlab-smartcar-simulator/releases/latest) 下载 `CARLAB-学生部署包.zip`。** 它包含已构建网页与离线依赖。GitHub 的 **Code → Download ZIP** 是开发源码，需要自行构建。
+**请从 [Releases](https://github.com/python0208/carlab-smartcar-simulator/releases/latest) 下载名称以 `CARLAB-student-` 开头的 Windows 学生包。** 它包含已构建网页与离线依赖。GitHub 的 **Code → Download ZIP** 是开发源码，需要自行构建。
 
 1. 使用 Windows 10/11 x64，先安装 [Python 3.12 x64](https://www.python.org/downloads/release/python-31210/)；已验证版本为 3.12.10。
 2. 完整解压学生包，打开“学生部署说明.html”。不要在压缩包中直接运行。
