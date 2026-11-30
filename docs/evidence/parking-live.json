@@ -1,0 +1,86 @@
+{
+  "experiment": "parking",
+  "time": 13.74,
+  "tick": 687,
+  "running": false,
+  "result": "success",
+  "car": {
+    "x": -0.00044593177628700635,
+    "y": -1.0087685154732953,
+    "yaw": 1.5235801041225319,
+    "speed_mps": 0.0,
+    "steering_rad": 0.0,
+    "distance_m": 1.666435788165472
+  },
+  "goal": {
+    "x": 0.0,
+    "y": -1.03,
+    "yaw": 1.5707963267948966
+  },
+  "ranges": [
+    {
+      "sensor": "front",
+      "distance_m": 3.0,
+      "valid": false,
+      "time": 13.739999999999796
+    },
+    {
+      "sensor": "rear",
+      "distance_m": 3.0,
+      "valid": false,
+      "time": 13.739999999999796
+    },
+    {
+      "sensor": "left",
+      "distance_m": 0.321,
+      "valid": true,
+      "time": 13.739999999999796
+    },
+    {
+      "sensor": "right",
+      "distance_m": 0.31,
+      "valid": true,
+      "time": 13.739999999999796
+    }
+  ],
+  "metrics": {
+    "laps": 0,
+    "lane_error_m": 0.0,
+    "mean_error_m": 0.0,
+    "max_error_m": 0.0,
+    "departures": 0,
+    "collisions": 0,
+    "parking_hold_s": 2.0
+  },
+  "epoch": "0db7c7ddf88da19d",
+  "devices": {
+    "front": {
+      "enabled": false,
+      "status": "off",
+      "width": 320,
+      "height": 240,
+      "fps": 15,
+      "fov": 70.0,
+      "pitch": 18.0,
+      "height_m": 0.18,
+      "noise": 0.0,
+      "frames": 0,
+      "last_frame_at": 0.0
+    },
+    "rear": {
+      "enabled": false,
+      "status": "off",
+      "width": 320,
+      "height": 240,
+      "fps": 15,
+      "fov": 70.0,
+      "pitch": 18.0,
+      "height_m": 0.18,
+      "noise": 0.0,
+      "frames": 202,
+      "last_frame_at": 1585156.656
+    }
+  },
+  "program_running": false,
+  "latency_p95_ms": null
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CARLAB 学生部署说明 · 1.3.1</title>
+  <style>
+    :root { color-scheme: light; --ink:#24443d; --muted:#5c716a; --line:#dbe6e0; --green:#176457; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#f0f5f2; color:var(--ink); font:15px/1.8 system-ui,"Microsoft YaHei",sans-serif; }
+    main { max-width:940px; margin:32px auto; padding:36px 44px; background:#fff; border:1px solid var(--line); border-radius:14px; }
+    .eyebrow { margin:0; color:var(--green); font-size:12px; letter-spacing:2px; }
+    h1 { margin:6px 0 10px; font-size:30px; line-height:1.3; }
+    h2 { margin:30px 0 12px; padding-top:20px; border-top:1px solid var(--line); font-size:21px; }
+    h3 { margin:18px 0 5px; font-size:16px; }
+    p { margin:8px 0; }
+    a { color:var(--green); overflow-wrap:anywhere; }
+    li { margin:8px 0; }
+    ol,ul { padding-left:24px; }
+    .intro { color:var(--muted); }
+    .note { margin:18px 0; padding:13px 17px; border-left:4px solid var(--green); background:#edf5f0; }
+    .step-label { font-weight:700; }
+    code { padding:1px 4px; border-radius:3px; background:#f1f5f2; font:0.94em Consolas,"Microsoft YaHei",monospace; overflow-wrap:anywhere; }
+    pre { margin:10px 0; padding:13px 17px; overflow:auto; background:#f1f5f2; border:1px solid var(--line); border-radius:7px; font:13px/1.7 Consolas,"Microsoft YaHei",monospace; white-space:pre-wrap; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th,td { padding:10px 12px; text-align:left; vertical-align:top; border:1px solid var(--line); }
+    th { background:#f2f7f3; }
+    .footer { margin-top:25px; padding-top:15px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
+    @media(max-width:650px) { main { margin:0; padding:24px 18px; border:0; border-radius:0; } h1 { font-size:25px; } th,td { padding:8px; } }
+    @media print { body { background:#fff; color:#000; font-size:11pt; } main { max-width:none; margin:0; padding:0; border:0; } h1 { font-size:23pt; } h2 { break-after:avoid; font-size:16pt; } h3 { break-after:avoid; } table,pre,.note { break-inside:avoid; } a { color:#000; } .footer { font-size:9pt; } }
+  </style>
+</head>
+<body><main>
+  <p class="eyebrow">CARLAB / STUDENT EDITION · 1.3.1</p>
+  <h1>智能车实验室 · 学生部署说明</h1>
+  <p class="intro">在自己的电脑上，用 Python 控制四轮仿真小车，完成摄像头处理、车道保持和垂直倒车入库实验。</p>
+  <div class="note"><strong>准备一次，之后直接启动：</strong>先安装 Python 3.12（64 位），再将整个发布包解压，双击“启动实验室.bat”。本包已带网页和离线依赖；不需要安装 Node.js、Blender、ROS 或 Docker。</div>
+
+  <h2>一、第一次使用：按顺序完成 4 步</h2>
+  <ol>
+    <li><span class="step-label">安装 Python 3.12 x64。</span><br>
+      本包适用于 Windows 10/11 的 x64 电脑，已验证 Python 3.12.10 x64；其他 Python 3.12 x64 版本也可使用。<a href="https://www.python.org/downloads/release/python-31210/">打开 Python 官方安装页</a>，在 Files 中选择 <strong>Windows installer (64-bit)</strong>，不要选择 32-bit 或 ARM64。安装时勾选 <strong>Add python.exe to PATH</strong>。<br>
+      <strong>本包不含 Python 本体安装程序。</strong>Python 装好后，实验所需依赖可以从包内离线安装。
+    </li>
+    <li><span class="step-label">完整解压发布包。</span><br>
+      使用“全部解压”，把 <code>CARLAB</code> 文件夹放在自己有写入权限的位置，例如 <code>D:\CARLAB</code> 或自己的“文档”目录。<strong>不要在 ZIP 压缩包内直接双击启动，也不要只复制几个文件。</strong>
+    </li>
+    <li><span class="step-label">双击“启动实验室.bat”。</span><br>
+      首次启动会自动建立 <code>.venv</code> 并安装 <code>wheelhouse</code> 中的依赖。等待启动完成，保持命令窗口打开。以后仍双击同一个文件，不必重复安装依赖。需要排查安装环境时，可先双击“检查运行环境.bat”。首次若提示依赖待初始化，继续启动即可自动安装。
+    </li>
+    <li><span class="step-label">打开实验页面并验证摄像头。</span><br>
+      浏览器通常会自动打开；没有打开时，手动访问 <a href="http://127.0.0.1:8765/">http://127.0.0.1:8765/</a>。在右侧模板列表选择“<strong>入门 · 开启摄像头</strong>”，点击“<strong>载入</strong>”，再点击“<strong>运行代码</strong>”。看到原始相机画面和 Python 灰度处理图，就完成了首次验证。这个示例只开摄像头，小车保持静止是正常的。这里的相机来自仿真场景，不需要电脑配有实体摄像头。
+    </li>
+  </ol>
+  <p>浏览器需要支持 WebGL 2，可使用 Microsoft Edge 或 Chrome。每位同学运行自己电脑上的程序和数据，不需要账号，也不需要连接教师电脑。<code>127.0.0.1</code> 表示你自己的电脑。</p>
+
+  <h2>二、在网页里运行自己的 Python 代码</h2>
+  <ol>
+    <li>选择“车道保持”或“垂直倒车入库”实验。先载入对应练习模板或参考程序，阅读接口。</li>
+    <li>点击右侧 Python 编辑区，在编辑区内按 <strong>Ctrl+A</strong>，粘贴自己的完整代码；也可以直接修改模板。</li>
+    <li>点击“<strong>保存</strong>”，再点击“<strong>运行代码</strong>”。观察运行日志、车速和转角，以及原始图像与图像处理结果。</li>
+    <li>修改前先点击“<strong>停止</strong>”；需要从起点重新测试时点击“<strong>重置</strong>”，随后再次运行。</li>
+  </ol>
+  <p>启动后打开 <a href="http://127.0.0.1:8765/learn">控制示例与接口</a>，可以查看速度、转向角、摄像头、超声波、图像处理和扣分规则；完整接口说明在 <a href="http://127.0.0.1:8765/api/guide">使用指南</a>。</p>
+  <div class="note"><strong>实验运行时：</strong>保持仿真页面在前台，同一服务只打开一个仿真控制页。切到后台、断开页面或点击停止，会停止实验并关闭设备。速度单位是米/秒，转角单位是弧度；请求值、限幅后值和实际值可以分别查看。</div>
+
+  <h2>三、停止、保存与换电脑</h2>
+  <ul>
+    <li><strong>停止一次实验：</strong>点击网页“停止”。<strong>结束本地服务：</strong>双击“关闭实验室.bat”，或在启动命令窗口按 Ctrl+C。</li>
+    <li>学生代码和实验结果保存在 <code>.smartcar-data</code> 文件夹。该文件夹首次运行时生成；按实验分别保存代码，载入模板前还会保存历史版本。交作业时按教师要求提交自己的代码和结果。</li>
+    <li><strong>备份代码：</strong>关闭服务后复制整个 <code>.smartcar-data</code> 到其他位置保存。修复安装环境时不要删除它。</li>
+    <li><strong>换电脑：</strong>在新电脑重新解压原发布包，安装 Python 3.12 x64，首次启动后关闭服务，再复制自己的 <code>.smartcar-data</code> 到新目录。<strong>不要把旧电脑的 .venv 当作可搬运环境复制过去。</strong></li>
+  </ul>
+
+  <h2>四、常见问题</h2>
+  <table>
+    <thead><tr><th scope="col">现象</th><th scope="col">处理方法</th></tr></thead>
+    <tbody>
+      <tr><td>提示未找到 Python、版本或位数不符</td><td>安装 Python 3.12 的 Windows installer (64-bit)，关闭旧命令窗口后再启动。Python 3.13、32 位和 ARM64 安装包不适用于本发行包的离线依赖。运行“检查运行环境.bat”查看实际使用的解释器。</td></tr>
+      <tr><td>端口 8765 被占用</td><td>先确认是不是自己已经启动了实验室。需要换端口时，在项目目录打开终端，输入下方命令；网页地址和关闭命令必须使用同一个端口。</td></tr>
+      <tr><td>提示已有仿真窗口连接</td><td>关闭自己之前打开的仿真控制页，再刷新当前页面。同一服务保留一个控制页，接口说明页可以另外打开。</td></tr>
+      <tr><td>摄像头显示 OFF，或小车不动</td><td>OFF 说明设备尚未被代码开启。先运行摄像头入门示例；该示例不会发出行驶指令。测试运动时载入“入门 · 速度与转角控制”或对应实验程序，并查看日志中的错误。</td></tr>
+      <tr><td>地图或图像空白、旧画面未更新</td><td>等待模型加载，检查“本地服务已连接”；按 Ctrl+F5 刷新。浏览器需支持 WebGL 2，可检查其图形加速设置。摄像头测试先保持单前摄像头、320×240、15Hz，卡顿时可在相机参数中降低帧率。</td></tr>
+      <tr><td>依赖安装失败，或 .venv 损坏</td><td>先保留并备份 <code>.smartcar-data</code>。确认已完整解压、<code>wheelhouse</code> 未缺文件、目录可写且 Python 版本正确。关闭实验室后可把 <code>.venv</code> 重命名为 <code>.venv-old</code>，再启动自动重建；不要重命名或删除代码数据目录。仍失败时，把命令窗口的完整错误发给老师。</td></tr>
+      <tr><td>想用键盘控制小车</td><td>本包没有现成的网页 WASD 通道。网页按键需要先传给 Python，再发布速度和转向指令；在网页编辑器里调用 <code>input()</code> 或 <code>cv2.waitKey()</code> 不会直接收到浏览器按键。</td></tr>
+    </tbody>
+  </table>
+  <p>更换端口的例子（在项目目录的 PowerShell 中执行）：</p>
+  <pre>.\启动实验室.bat --port 8766
+# 浏览器打开 http://127.0.0.1:8766/
+# 实验结束后，在另一个终端关闭同一端口：
+.\关闭实验室.bat --port 8766</pre>
+
+  <p class="footer">本版采用轻量发布订阅教学接口；车辆动力学参数尚未经过实车标定。垂直倒库使用已知位姿反馈教学，不代表已经实现纯视觉定位。代码与结果保存在本机，平台不上传课堂数据。学生 Python 代码在本机用户权限下运行，请使用自己或课程提供的代码。</p>
+</main></body>
+</html>

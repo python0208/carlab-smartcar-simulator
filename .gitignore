@@ -1,0 +1,31 @@
+# Local experiments and installation data
+.smartcar-data/
+.venv/
+venv/
+backups/
+.verification/
+docs/evidence/student-release-verification.json
+release/
+wheelhouse/
+
+# Generated frontend and caches
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.log
+*.blend1
+*.blend2
+
+# Machine-specific settings and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

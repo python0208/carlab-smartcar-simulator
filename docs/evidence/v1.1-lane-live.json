@@ -1,0 +1,119 @@
+{
+  "experiment": "lane",
+  "time": 234.14,
+  "tick": 11707,
+  "running": false,
+  "result": "success",
+  "car": {
+    "x": 0.00657398026406434,
+    "y": -3.679598910341245,
+    "yaw": 0.00012912613387561223,
+    "speed_mps": 0.0,
+    "steering_rad": 0.00439713917962073,
+    "distance_m": 103.69054020125435
+  },
+  "goal": {
+    "x": 0.0,
+    "y": -1.03,
+    "yaw": 1.5707963267948966
+  },
+  "ranges": [
+    {
+      "sensor": "front",
+      "distance_m": 3.0,
+      "valid": false,
+      "time": 234.14000000004597,
+      "enabled": true
+    },
+    {
+      "sensor": "rear",
+      "distance_m": 3.0,
+      "valid": false,
+      "time": 234.14000000004597,
+      "enabled": true
+    },
+    {
+      "sensor": "left",
+      "distance_m": 3.0,
+      "valid": false,
+      "time": 234.14000000004597,
+      "enabled": true
+    },
+    {
+      "sensor": "right",
+      "distance_m": 3.0,
+      "valid": false,
+      "time": 234.14000000004597,
+      "enabled": true
+    }
+  ],
+  "score": {
+    "total": 100,
+    "deductions": 0,
+    "events": []
+  },
+  "control": {
+    "requested_speed_mps": 0.47736171649222753,
+    "requested_steering_rad": 0.00439713917962073,
+    "applied_speed_mps": 0.0,
+    "applied_steering_rad": 0.0,
+    "last_source": "python:vision_lane_reference",
+    "source_frame_id": 3506,
+    "age_s": 0.02
+  },
+  "metrics": {
+    "laps": 3,
+    "lane_error_m": 0.0204,
+    "mean_error_m": 0.018,
+    "max_error_m": 0.0628,
+    "departures": 0,
+    "collisions": 0,
+    "parking_hold_s": 0.0
+  },
+  "ultrasonic_devices": {
+    "front": {
+      "enabled": true
+    },
+    "rear": {
+      "enabled": true
+    },
+    "left": {
+      "enabled": true
+    },
+    "right": {
+      "enabled": true
+    }
+  },
+  "code_sha256": "4ba5d18f24c87723a83f08dde3c7326a62696d5cd1e1ec5c69890670b4b5f115",
+  "epoch": "349e693a552d0108",
+  "devices": {
+    "front": {
+      "enabled": false,
+      "status": "off",
+      "width": 320,
+      "height": 240,
+      "fps": 15,
+      "fov": 100.0,
+      "pitch": 18.0,
+      "height_m": 0.18,
+      "noise": 0.0,
+      "frames": 3506,
+      "last_frame_at": 1589554.609
+    },
+    "rear": {
+      "enabled": false,
+      "status": "off",
+      "width": 320,
+      "height": 240,
+      "fps": 15,
+      "fov": 70.0,
+      "pitch": 18.0,
+      "height_m": 0.18,
+      "noise": 0.0,
+      "frames": 0,
+      "last_frame_at": 0.0
+    }
+  },
+  "program_running": false,
+  "latency_p95_ms": 110.8
+}

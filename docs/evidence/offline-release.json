@@ -1,0 +1,8 @@
+{
+  "chinese_and_space_path": true,
+  "offline_wheelhouse": true,
+  "fresh_virtualenv": true,
+  "static_api_assets": "passed",
+  "pip_check": "passed",
+  "graceful_shutdown": "passed"
+}

@@ -1,0 +1,216 @@
+{
+  "authoring": "Blender 5.3 / procedural original assets",
+  "units": "metres",
+  "native_axes": {
+    "x": "forward/east",
+    "y": "left/north",
+    "z": "up"
+  },
+  "gltf_to_sim": "Three position = (sim.x, sim.z, -sim.y); rotation.y = sim.yaw",
+  "surface_layers_m": {
+    "road": 0.0,
+    "lawn": -0.03,
+    "concrete_base": -0.06,
+    "road_paint": 0.0012,
+    "parking_bay_fill": 0.0006,
+    "walkway": 0.035,
+    "curb": 0.06
+  },
+  "surface_policy": "opaque materials; single-face road paint; no coplanar ground/lawn tops",
+  "track": {
+    "id": "campus-complex-v1.3",
+    "reference_shape": "closed_s_curve_campus_circuit",
+    "reference_half_extents": [
+      6.0,
+      4.0
+    ],
+    "road_width": 1.2,
+    "lane_width": 0.6,
+    "inner_lane_offset": -0.3,
+    "left_normal_lane_offset": 0.3,
+    "start_rear_axle": [
+      0.0,
+      -3.7,
+      0.0
+    ],
+    "reference_length_m": 37.84743167119646,
+    "sample_count": 1514,
+    "geometry_sha256": "13c1c0ee5239cf6745efc03c88ca00ba359ccbc35878ef49037ad0bbb2a9724b",
+    "roadside_obstacles": [
+      {
+        "name": "Roadside safety cone 01",
+        "type": "cone",
+        "box": [
+          6.487543719449388,
+          6.627543719449388,
+          -0.4889659736847683,
+          -0.3489659736847683
+        ],
+        "height_m": 0.22
+      },
+      {
+        "name": "Roadside safety bollard 02",
+        "type": "bollard",
+        "box": [
+          6.9354631674809255,
+          7.075463167480926,
+          2.4491086248429434,
+          2.589108624842943
+        ],
+        "height_m": 0.24
+      },
+      {
+        "name": "Roadside safety bollard 03",
+        "type": "bollard",
+        "box": [
+          1.75972413616331,
+          1.8997241361633102,
+          4.241844281696316,
+          4.381844281696317
+        ],
+        "height_m": 0.24
+      },
+      {
+        "name": "Roadside safety bollard 04",
+        "type": "bollard",
+        "box": [
+          -1.2520642792869958,
+          -1.1120642792869957,
+          3.827221876148267,
+          3.9672218761482667
+        ],
+        "height_m": 0.24
+      },
+      {
+        "name": "Roadside safety bollard 05",
+        "type": "bollard",
+        "box": [
+          -6.670944206799515,
+          -6.530944206799514,
+          3.522908313734334,
+          3.662908313734334
+        ],
+        "height_m": 0.24
+      },
+      {
+        "name": "Roadside safety cone 06",
+        "type": "cone",
+        "box": [
+          -6.51208519841884,
+          -6.37208519841884,
+          -0.23820283119267405,
+          -0.09820283119267403
+        ],
+        "height_m": 0.22
+      }
+    ],
+    "features": [
+      "launch_straight",
+      "east_s_bend",
+      "north_compound_bend",
+      "west_s_bend"
+    ]
+  },
+  "parking": {
+    "goal_bay_center": [
+      0,
+      -0.9
+    ],
+    "goal_bay_size": [
+      0.4,
+      0.7
+    ],
+    "goal_rear_axle": [
+      0,
+      -1.03,
+      1.5707963267948966
+    ],
+    "start_rear_axle": [
+      1.1,
+      0,
+      0
+    ],
+    "obstacles": [
+      {
+        "center": [
+          -0.6,
+          -0.9
+        ],
+        "size": [
+          0.35,
+          0.65
+        ]
+      },
+      {
+        "center": [
+          0.6,
+          -0.9
+        ],
+        "size": [
+          0.35,
+          0.65
+        ]
+      }
+    ]
+  },
+  "car": {
+    "body_length": 0.4,
+    "body_width": 0.22,
+    "wheelbase": 0.26,
+    "wheel_radius": 0.045,
+    "body_x_extents": [
+      -0.07,
+      0.33
+    ],
+    "front_camera": [
+      0.3,
+      0,
+      0.18
+    ],
+    "rear_camera": [
+      -0.055,
+      0,
+      0.18
+    ],
+    "front_capture_origin": [
+      0.335,
+      0,
+      0.18
+    ],
+    "rear_capture_origin": [
+      -0.085,
+      0,
+      0.18
+    ],
+    "ultrasonic_mounts": {
+      "front": [
+        0.33,
+        0,
+        0.096
+      ],
+      "rear": [
+        -0.07,
+        0,
+        0.096
+      ],
+      "left": [
+        0.13,
+        0.11,
+        0.096
+      ],
+      "right": [
+        0.13,
+        -0.11,
+        0.096
+      ]
+    }
+  },
+  "files": {
+    "car-preview.png": 1516183,
+    "car.glb": 464636,
+    "parking-preview.png": 2180336,
+    "parking.glb": 1463928,
+    "promo.png": 2747013,
+    "track.glb": 7358172
+  }
+}

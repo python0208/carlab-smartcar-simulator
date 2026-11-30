@@ -1,0 +1,284 @@
+{
+  "sources": {
+    "track": {
+      "top_heights_m": {
+        "Architectural terrain slab": -0.06,
+        "Green campus ground": -0.03,
+        "Continuous road": 0.0,
+        "Outer perimeter path": 0.035,
+        "Outer stone curb": 0.06
+      },
+      "single_face_paint_objects": 93
+    },
+    "parking": {
+      "top_heights_m": {
+        "Parking terrain slab": -0.06,
+        "Parking campus ground": -0.03,
+        "Parking paved apron": 0.0,
+        "North walkway": 0.035,
+        "Goal bay inset": 0.0006
+      },
+      "single_face_paint_objects": 11
+    },
+    "car": {
+      "validated_mount_nodes": [
+        "steer_fl",
+        "steer_fr",
+        "wheel_rl",
+        "wheel_rr",
+        "camera_optical_front",
+        "camera_optical_rear",
+        "ultrasonic_front",
+        "ultrasonic_rear",
+        "ultrasonic_left",
+        "ultrasonic_right"
+      ],
+      "wheel_contact_height_m": 0.0,
+      "temporary_cutters_exported": false
+    }
+  },
+  "exports": {
+    "track": {
+      "bytes": 7358172,
+      "meshes": 24,
+      "materials": 23,
+      "all_opaque": true,
+      "backface_culling": true,
+      "triangles": 153614
+    },
+    "parking": {
+      "bytes": 1463928,
+      "meshes": 22,
+      "materials": 22,
+      "all_opaque": true,
+      "backface_culling": true,
+      "triangles": 35492
+    },
+    "car": {
+      "bytes": 464636,
+      "meshes": 51,
+      "materials": 14,
+      "all_opaque": true,
+      "backface_culling": true,
+      "triangles": 16452
+    }
+  },
+  "track_geometry": {
+    "source": {
+      "id": "campus-complex-v1.3",
+      "reference_shape": "closed_s_curve_campus_circuit",
+      "reference_half_extents": [
+        6.0,
+        4.0
+      ],
+      "road_width": 1.2,
+      "lane_width": 0.6,
+      "inner_lane_offset": -0.3,
+      "left_normal_lane_offset": 0.3,
+      "start_rear_axle": [
+        0.0,
+        -3.7,
+        0.0
+      ],
+      "reference_length_m": 37.84743167119646,
+      "sample_count": 1514,
+      "geometry_sha256": "13c1c0ee5239cf6745efc03c88ca00ba359ccbc35878ef49037ad0bbb2a9724b",
+      "roadside_obstacles": [
+        {
+          "name": "Roadside safety cone 01",
+          "type": "cone",
+          "box": [
+            6.487543719449388,
+            6.627543719449388,
+            -0.4889659736847683,
+            -0.3489659736847683
+          ],
+          "height_m": 0.22
+        },
+        {
+          "name": "Roadside safety bollard 02",
+          "type": "bollard",
+          "box": [
+            6.9354631674809255,
+            7.075463167480926,
+            2.4491086248429434,
+            2.589108624842943
+          ],
+          "height_m": 0.24
+        },
+        {
+          "name": "Roadside safety bollard 03",
+          "type": "bollard",
+          "box": [
+            1.75972413616331,
+            1.8997241361633102,
+            4.241844281696316,
+            4.381844281696317
+          ],
+          "height_m": 0.24
+        },
+        {
+          "name": "Roadside safety bollard 04",
+          "type": "bollard",
+          "box": [
+            -1.2520642792869958,
+            -1.1120642792869957,
+            3.827221876148267,
+            3.9672218761482667
+          ],
+          "height_m": 0.24
+        },
+        {
+          "name": "Roadside safety bollard 05",
+          "type": "bollard",
+          "box": [
+            -6.670944206799515,
+            -6.530944206799514,
+            3.522908313734334,
+            3.662908313734334
+          ],
+          "height_m": 0.24
+        },
+        {
+          "name": "Roadside safety cone 06",
+          "type": "cone",
+          "box": [
+            -6.51208519841884,
+            -6.37208519841884,
+            -0.23820283119267405,
+            -0.09820283119267403
+          ],
+          "height_m": 0.22
+        }
+      ],
+      "features": [
+        "launch_straight",
+        "east_s_bend",
+        "north_compound_bend",
+        "west_s_bend"
+      ]
+    },
+    "offset_curves": {
+      "reference": {
+        "self_intersections": 0
+      },
+      "inner_road": {
+        "self_intersections": 0
+      },
+      "outer_road": {
+        "self_intersections": 0
+      },
+      "inner_curb": {
+        "self_intersections": 0
+      },
+      "outer_curb": {
+        "self_intersections": 0
+      },
+      "inner_lane": {
+        "self_intersections": 0
+      },
+      "inner_walkway_limit": {
+        "self_intersections": 0
+      },
+      "outer_walkway_limit": {
+        "self_intersections": 0
+      }
+    },
+    "road_edge_error_m": 3.0247825058227207e-05,
+    "paint_boundaries": {
+      "Inner white boundary": {
+        "signed_offset_m": 0.6,
+        "max_distance_from_nominal_m": 0.015029436200292734,
+        "vertices": 3028
+      },
+      "Outer white boundary": {
+        "signed_offset_m": -0.6,
+        "max_distance_from_nominal_m": 0.015029575267366702,
+        "vertices": 3028
+      }
+    },
+    "centre_dash_objects": 79,
+    "centre_dash_max_distance_m": 0.01400042640790504,
+    "evaluation_lane_max_offset_error_m": 1.4990966928307703e-05,
+    "physical_roadside_obstacles": [
+      {
+        "name": "Roadside safety cone 01",
+        "world_box_m": [
+          6.48754358291626,
+          6.627543926239014,
+          -0.4889659881591797,
+          -0.34896597266197205
+        ],
+        "height_m": 0.22,
+        "minimum_vertex_clearance_to_road_m": 0.3559614418743736
+      },
+      {
+        "name": "Roadside safety bollard 02",
+        "world_box_m": [
+          6.935462951660156,
+          7.07546329498291,
+          2.449108600616455,
+          2.589108467102051
+        ],
+        "height_m": 0.24,
+        "minimum_vertex_clearance_to_road_m": 0.3705343937518639
+      },
+      {
+        "name": "Roadside safety bollard 03",
+        "world_box_m": [
+          1.7597241401672363,
+          1.8997242450714111,
+          4.241844177246094,
+          4.381844520568848
+        ],
+        "height_m": 0.24,
+        "minimum_vertex_clearance_to_road_m": 0.35608247125739234
+      },
+      {
+        "name": "Roadside safety bollard 04",
+        "world_box_m": [
+          -1.2520643472671509,
+          -1.112064242362976,
+          3.8272218704223633,
+          3.967221736907959
+        ],
+        "height_m": 0.24,
+        "minimum_vertex_clearance_to_road_m": 0.355794731111155
+      },
+      {
+        "name": "Roadside safety bollard 05",
+        "world_box_m": [
+          -6.6709442138671875,
+          -6.530943870544434,
+          3.5229084491729736,
+          3.6629083156585693
+        ],
+        "height_m": 0.24,
+        "minimum_vertex_clearance_to_road_m": 0.3562121879630563
+      },
+      {
+        "name": "Roadside safety cone 06",
+        "world_box_m": [
+          -6.5120849609375,
+          -6.372085094451904,
+          -0.23820282518863678,
+          -0.09820283204317093
+        ],
+        "height_m": 0.22,
+        "minimum_vertex_clearance_to_road_m": 0.3589361280268143
+      }
+    ],
+    "raised_decoration_intrusions": [],
+    "exported_boundary_coverage": {
+      "inner": {
+        "max_distance_to_exported_paint_m": 0.01500019896775484,
+        "reference_samples": 1514
+      },
+      "outer": {
+        "max_distance_to_exported_paint_m": 0.01500019896775484,
+        "reference_samples": 1514
+      }
+    },
+    "static_primitive_count": 28
+  }
+}

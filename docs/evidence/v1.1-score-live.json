@@ -1,0 +1,920 @@
+{
+  "state": {
+    "experiment": "lane",
+    "time": 7.08,
+    "tick": 354,
+    "running": false,
+    "result": "stopped",
+    "car": {
+      "x": 0.5379733487512233,
+      "y": -2.508372709779444,
+      "yaw": 2.3024570941366402,
+      "speed_mps": 0.0,
+      "steering_rad": 0.3130658503988659,
+      "distance_m": 1.651199999999987
+    },
+    "goal": {
+      "x": 0.0,
+      "y": -1.03,
+      "yaw": 1.5707963267948966
+    },
+    "ranges": [
+      {
+        "sensor": "front",
+        "distance_m": 3.0,
+        "valid": false,
+        "time": 7.079999999999937,
+        "enabled": true
+      },
+      {
+        "sensor": "rear",
+        "distance_m": 3.0,
+        "valid": false,
+        "time": 7.079999999999937,
+        "enabled": true
+      },
+      {
+        "sensor": "left",
+        "distance_m": 3.0,
+        "valid": false,
+        "time": 7.079999999999937,
+        "enabled": true
+      },
+      {
+        "sensor": "right",
+        "distance_m": 3.0,
+        "valid": false,
+        "time": 7.079999999999937,
+        "enabled": true
+      }
+    ],
+    "score": {
+      "total": 95,
+      "deductions": 5,
+      "events": [
+        {
+          "rule": "lane_departure",
+          "label": "驶出指定车道",
+          "points": 5,
+          "time": 2.62,
+          "total": 95
+        }
+      ]
+    },
+    "control": {
+      "active": false,
+      "requested_speed_mps": 0.0,
+      "requested_steering_rad": 0.0,
+      "applied_speed_mps": 0.0,
+      "applied_steering_rad": 0.0,
+      "last_source": "system:stop",
+      "source_frame_id": null,
+      "age_s": 0
+    },
+    "metrics": {
+      "laps": 0,
+      "lane_error_m": 1.1916,
+      "mean_error_m": 0.4544,
+      "max_error_m": 1.1916,
+      "departures": 1,
+      "collisions": 0,
+      "parking_hold_s": 0.0
+    },
+    "ultrasonic_devices": {
+      "front": {
+        "enabled": true
+      },
+      "rear": {
+        "enabled": true
+      },
+      "left": {
+        "enabled": true
+      },
+      "right": {
+        "enabled": true
+      }
+    },
+    "code_sha256": "c50a08c78432c467857dd2faad62ee4e29256d1421bb50c4f83e8bea518c1cda",
+    "epoch": "04399ec7aff9226a",
+    "devices": {
+      "front": {
+        "enabled": false,
+        "status": "off",
+        "width": 320,
+        "height": 240,
+        "fps": 15,
+        "fov": 70.0,
+        "pitch": 18.0,
+        "height_m": 0.18,
+        "noise": 0.0,
+        "frames": 101,
+        "last_frame_at": 1589769.156
+      },
+      "rear": {
+        "enabled": false,
+        "status": "off",
+        "width": 320,
+        "height": 240,
+        "fps": 15,
+        "fov": 70.0,
+        "pitch": 18.0,
+        "height_m": 0.18,
+        "noise": 0.0,
+        "frames": 0,
+        "last_frame_at": 0.0
+      }
+    },
+    "program_running": false,
+    "latency_p95_ms": null
+  },
+  "trace": {
+    "code_sha256": "c50a08c78432c467857dd2faad62ee4e29256d1421bb50c4f83e8bea518c1cda",
+    "commands": [
+      {
+        "time": 0.34,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 0.42,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 0.48,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 0.58,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 0.64,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 0.72,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 0.82,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 0.9,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 0.98,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 1.06,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 1.14,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 1.22,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 1.28,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 1.36,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 1.44,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 1.54,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 1.6,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 1.68,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 1.78,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 1.86,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 1.94,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 2.0,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 2.08,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 2.18,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 2.24,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 2.34,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 2.42,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 2.48,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 2.56,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 2.64,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 2.72,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 2.82,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 2.88,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 2.98,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 3.06,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 3.14,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 3.22,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 3.28,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 3.36,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 3.44,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 3.54,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 3.62,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 3.68,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 3.78,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 3.86,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 3.94,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 4.0,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 4.08,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 4.16,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 4.26,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 4.34,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 4.42,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 4.48,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 4.58,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 4.64,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 4.72,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 4.8,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 4.88,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 4.96,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 5.06,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 5.14,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 5.22,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 5.28,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 5.36,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 5.44,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 5.54,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 5.62,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 5.68,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 5.78,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 5.86,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 5.94,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 6.0,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 6.08,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 6.18,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 6.26,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 6.34,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 6.42,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 6.48,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 6.56,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 6.64,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 6.72,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 6.82,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 6.88,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 6.98,
+        "source": "python:steering_and_score_test",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.25,
+        "requested_steering_rad": 0.3490658503988659,
+        "speed_mps": 0.25,
+        "steering_rad": 0.3490658503988659
+      },
+      {
+        "time": 7.06,
+        "source": "python:student",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.0,
+        "requested_steering_rad": 0.0,
+        "speed_mps": 0.0,
+        "steering_rad": 0.0
+      },
+      {
+        "time": 7.08,
+        "source": "system:stop",
+        "source_frame_id": null,
+        "requested_speed_mps": 0.0,
+        "requested_steering_rad": 0.0,
+        "speed_mps": 0.0,
+        "steering_rad": 0.0
+      }
+    ],
+    "control": {
+      "active": false,
+      "requested_speed_mps": 0.0,
+      "requested_steering_rad": 0.0,
+      "applied_speed_mps": 0.0,
+      "applied_steering_rad": 0.0,
+      "last_source": "system:stop",
+      "source_frame_id": null,
+      "age_s": 0
+    },
+    "explanation": "车辆只根据被接受的速度/转角积分运动；地图路线只用于评价。"
+  }
+}
