@@ -1,0 +1,52 @@
+{
+  "riverside": {
+    "id": "riverside",
+    "length_m": 36.76800132186117,
+    "half_width_m": 0.72,
+    "lane_center_m": 0.36,
+    "start_rear_axle": [
+      -3.4,
+      -2.94,
+      0.0
+    ],
+    "lane_length_m": 34.50606388628017,
+    "geometry_sha256": "2f2195af70221e24bf2a08cfa867755261fa81cdfd6aa4aded8a86b14abc636b"
+  },
+  "braking_lab": {
+    "id": "braking_lab",
+    "length_m": 14.0,
+    "half_width_m": 0.72,
+    "lane_center_m": 0.36,
+    "start_rear_axle": [
+      0.0,
+      0.36,
+      0.0
+    ],
+    "arming_line_m": 3.0,
+    "target_rear_m": 6.0,
+    "geometry_sha256": "fe2c0781c12b577e536d913f743516dfdf4d5ec759c1c4a63ed7fd7640451a29"
+  },
+  "work_zones": [
+    [
+      2.7,
+      "cone",
+      0.23,
+      0.23,
+      0.3
+    ],
+    [
+      15.8,
+      "barrier",
+      0.16,
+      0.29,
+      0.25
+    ],
+    [
+      26.4,
+      "cone",
+      0.23,
+      0.23,
+      0.3
+    ]
+  ]
+}

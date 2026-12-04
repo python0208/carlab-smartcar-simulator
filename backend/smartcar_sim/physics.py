@@ -104,6 +104,12 @@ class VehiclePhysics:
             'dynamic_weight': 0., 'command_delay_s': self.config.command_delay_s,
         }
 
+    def clear_pending_drive(self, steering_rad):
+        self._queue.clear()
+        self._last_input = None
+        self._delayed_target = (0., steering_rad)
+        self._telemetry.update(applied_speed_target_mps=0., applied_steering_target_rad=steering_rad)
+
     def telemetry(self):
         return dict(self._telemetry)
 

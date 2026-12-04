@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CARLAB 学生部署说明 · 1.3.1</title>
+  <title>CARLAB 学生部署说明 · 1.5.0</title>
   <style>
     :root { color-scheme: light; --ink:#24443d; --muted:#5c716a; --line:#dbe6e0; --green:#176457; }
     * { box-sizing:border-box; }
@@ -31,7 +31,7 @@
   </style>
 </head>
 <body><main>
-  <p class="eyebrow">CARLAB / STUDENT EDITION · 1.3.1</p>
+  <p class="eyebrow">CARLAB / STUDENT EDITION · 1.5.0</p>
   <h1>智能车实验室 · 学生部署说明</h1>
   <p class="intro">在自己的电脑上，用 Python 控制四轮仿真小车，完成摄像头处理、车道保持和垂直倒车入库实验。</p>
   <div class="note"><strong>准备一次，之后直接启动：</strong>先安装 Python 3.12（64 位），再将整个发布包解压，双击“启动实验室.bat”。本包已带网页和离线依赖；不需要安装 Node.js、Blender、ROS 或 Docker。</div>
@@ -49,7 +49,7 @@
       首次启动会自动建立 <code>.venv</code> 并安装 <code>wheelhouse</code> 中的依赖。等待启动完成，保持命令窗口打开。以后仍双击同一个文件，不必重复安装依赖。需要排查安装环境时，可先双击“检查运行环境.bat”。首次若提示依赖待初始化，继续启动即可自动安装。
     </li>
     <li><span class="step-label">打开实验页面并验证摄像头。</span><br>
-      浏览器通常会自动打开；没有打开时，手动访问 <a href="http://127.0.0.1:8765/">http://127.0.0.1:8765/</a>。在右侧模板列表选择“<strong>入门 · 开启摄像头</strong>”，点击“<strong>载入</strong>”，再点击“<strong>运行代码</strong>”。看到原始相机画面和 Python 灰度处理图，就完成了首次验证。这个示例只开摄像头，小车保持静止是正常的。这里的相机来自仿真场景，不需要电脑配有实体摄像头。
+      浏览器通常会自动打开；没有打开时，手动访问 <a href="http://127.0.0.1:8765/">http://127.0.0.1:8765/</a>。在右侧模板列表选择“<strong>开启摄像头</strong>”，点击“<strong>载入</strong>”，再点击“<strong>运行代码</strong>”。看到原始相机画面和 Python 灰度处理图，就完成了首次验证。这个示例只开摄像头，小车保持静止是正常的。这里的相机来自仿真场景，不需要电脑配有实体摄像头。
     </li>
   </ol>
   <p>浏览器需要支持 WebGL 2，可使用 Microsoft Edge 或 Chrome。每位同学运行自己电脑上的程序和数据，不需要账号，也不需要连接教师电脑。<code>127.0.0.1</code> 表示你自己的电脑。</p>

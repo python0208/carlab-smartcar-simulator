@@ -585,9 +585,9 @@ def make_car():
     return root
 
 
-def route_ribbon(name, left, right, z, mat, bottom=None):
+def route_ribbon(name, left, right, z, mat, bottom=None, geometry=None):
     """Sweep exact shared normals; left > right gives upward top polygons."""
-    geometry = track_geometry()
+    geometry = geometry or track_geometry()
     a, b = geometry.offset_points(left), geometry.offset_points(right)
     n = len(a)
     verts = [(x,y,z) for x,y in a+b]

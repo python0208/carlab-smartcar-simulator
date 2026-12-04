@@ -218,7 +218,8 @@ def main(argv=None):
     from app import app
     print(f'CARLAB 智能车实验室：{url}\n请保持本窗口打开。关闭实验时可双击“关闭实验室.bat”。', flush=True)
     server = uvicorn.Server(uvicorn.Config(app, host='127.0.0.1', port=args.port,
-                                         log_level='warning', ws_max_size=8*1024*1024))
+                                         log_level='warning', ws_max_size=8*1024*1024,
+                                         timeout_graceful_shutdown=5))
     app.state.request_shutdown = lambda: setattr(server, 'should_exit', True)
     server.run()
     return 0

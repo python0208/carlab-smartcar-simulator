@@ -96,3 +96,11 @@ v1.1 车轮轮毂细节收在车宽范围内，增加低面数胎面纹理；四
 通过后输出 `GEOMETRY_AUDIT_PASSED`，并生成 `assets-source/audit_geometry_report.json`。该检查读取 `.blend` 中的真实顶点和 GLB 数据，不只检查脚本参数。
 
 渲染灯光、宣传摄像机和宣传小车不写入地图 GLB。请保持车位尺寸、相机设备位置、车轮节点和仿真程序中的对应配置一致。
+
+
+## ADAS 场景
+
+- **滨江竞速环道**沿江布置发卡弯、S 弯、红白路肩、起终点龙门和维修区。赛道点线来自 `backend/smartcar_sim/acc_track.py`，Blender 道路、前车路线和后端车道判定共用。
+- **工业制动标定场**使用暖灰铺装、琥珀色通过线、距离刻度和控制观察室，供三种制动工况复用。
+- **校园施工绕行**复用校园道路，按仿真站点放置锥桶、围挡与施工起止标志。起止标志位于路肩，供目视或摄像头识别；车道内橙白障碍物同时参与碰撞、雷达和超声波。
+- `riverside.blend`、`braking_lab.blend` 和 `workzone.blend` 位于 `assets-source/`。运行 `scripts/build_adas_assets.py` 重建它们及网页 GLB、宣传图、布局哈希。只重建 ACC 时追加 `-- --only-acc`。计分用的长度、车道宽、初始位置和道具规格来自 `backend/smartcar_sim/scenario_data.py`。

@@ -1,21 +1,371 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>控制与传感器实验 · CARLAB</title><style>
-*{box-sizing:border-box}body{margin:0;background:#edf2f1;color:#21463e;font:15px/1.9 system-ui,'Microsoft YaHei',sans-serif}header{background:#123f40;padding:24px max(24px,calc((100vw - 1100px)/2));color:white}header a{color:#d4eee5}main{max-width:1100px;margin:35px auto;padding:0 22px 70px}h1{font-size:30px;margin:10px 0}h2{font-size:21px}p{color:#637f74}.intro{border-left:4px solid #d7a16a;padding:0 20px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}article,section{border:1px solid #d9e5df;background:white;border-radius:14px;padding:24px;margin:18px 0}article{margin:0}pre{background:#122f30;color:#d4e9e0;white-space:pre;overflow:auto;padding:20px;border-radius:9px;font:13px/1.8 Consolas,monospace;max-height:430px}button{font:inherit;padding:9px 18px;border:1px solid #c4d8cc;background:#17675f;color:white;border-radius:7px;cursor:pointer;margin-right:8px}button.alt{background:#f4f8f5;color:#23604b}select{font:inherit;padding:10px;max-width:100%;margin-bottom:12px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:10px 14px;border:1px solid #dce8df;text-align:left}.note{background:#f2f7f3;padding:12px 17px;border-radius:8px}#status{color:#17675f}a{color:#17675f}@media(max-width:700px){.cards{grid-template-columns:1fr}table{font-size:12px}th,td{padding:7px}h1{font-size:24px}}
-</style><header><a href="/">返回实验室</a><h1>用 Python 操作你的仿真小车</h1><div>先学会发指令，再把传感器反馈接入控制。</div></header><main><p class="intro">此页的“载入并返回实验室”会备份当前保存的代码，并设置正确的实验起点。回到实验室后点击运行。代码以本机 Python 独立进程执行；本页不会在后台替你驾驶。</p>
-<div class="cards"><article><h2>速度：前进、倒车、停车</h2><p><code>DriveCommand(speed_mps=0.25, steering_rad=0.0)</code><br>速度为 m/s。正值前进，负值倒车，零停车。实际速度按加速度限制逐渐改变，界面同时显示指令值与实际值。</p></article><article><h2>转向：左转与右转</h2><p><code>math.radians(15)</code> 表示向左 15°，负值向右。转角最大 ±30°。转角不是车身朝向，前轮转向小车静止时不能原地转圈。</p></article></div>
-<section><h2>可运行的完整示例</h2><select id="example" aria-label="示例程序"><option value="drive_basics">速度与转向：直行 / 左转 / 右转对照</option><option value="camera_intro">摄像头开启与图像读取</option><option value="ultrasonic_stop">超声波倒车停车（专用起点）</option><option value="lane_reference">双边线视觉车道保持与分阶段展示</option><option value="parking_reference">已知位姿的倒车入库</option></select><pre id="code"></pre><button id="load">载入并返回实验室</button><button id="copy" class="alt">复制代码</button><p id="status" role="status"></p></section>
-<section><h2>如何验证车辆没有预设轨迹</h2><ol><li>载入速度转向示例，将转角设为 0°：小车将直行，即使离开弯道，也不会自动跟随车道。</li><li>改成 +15° 和 -15° 分别运行：比较相反的转弯轨迹。</li><li>把速度改为 0：车辆停车；改为负值：车辆倒车。</li><li>实验室显示 Python 节点、源帧号、期望速度/转角和实际状态。<a href="/api/control-trace" target="_blank">查看本次实际命令记录</a>，记录也包含正在执行代码的 SHA-256。</li></ol><p class="note">地图中心线只用于计算偏离与扣分，不提供转向。车道参考程序使用相机像素计算左右边线和中心线；虚线间隙使用估计补全时，会标明“估计”，不会冒充实际检测点。</p></section>
-<section><h2>请求速度与实际速度</h2><p>默认前进上限为 3m/s。输入 2m/s 会被完整接收，车辆受加速度限制逐渐达到目标；输入 6m/s 时默认限幅到 3m/s，界面明确提示。可在停止后打开“车辆物理”调整上限、附着系数和执行机构响应。</p><p>高速通过弯道是否成功取决于半径、抓地力和控制效果。2m/s 不是必定出界的条件；例如半径 1.7m 时，所需侧向加速度约 2.35m/s²。低附着时会更早出现侧偏和转向不足。</p></section><section><h2>感知算法源码</h2><p>参考程序调用的 LaneTracker 是公开的 Python 图像处理模块，包含阈值、像素分组、左右边线拟合、中心线与转向计算，可完整查看和修改。</p><a href="/api/vision-source" target="_blank">查看完整感知算法 Python 源码</a></section><section><h2>摄像头与超声波接口</h2><pre>node.camera('front').open()        # 开启，产生图像
-node.camera('front').close()       # 关闭，停止产生新帧
-node.camera('front').configure(fov=100, fps=15)
-node.ultrasonic('rear').open()     # 开启后超声波
-node.ultrasonic('rear').close()    # 停止发布该方向的新测距
-node.create_subscription('/camera/front/image', on_image)
-node.create_subscription('/ultrasonic/ranges', on_ranges)
-node.create_timer(0.05, control)   # 每 50ms 更新控制</pre><p>相机图像为 BGR 像素数组；可读取 frame.frame_id、frame.time 和 frame.config。超声波 valid=False 表示当前量程内无回波；设备关闭时不再向学生程序发布该方向新数据。测距数据过期时，应让控制器停车。</p></section>
-<section><h2 id="scoring">本版扣分点（教学默认，可按课程调整）</h2><table><thead><tr><th>项目</th><th>扣分</th><th>触发条件</th></tr></thead><tbody id="rules"></tbody></table><p>每次实验从 100 分开始，最低 0 分。界面列出每次扣分的仿真时间、原因和分值；重置后重新计分。分数用于教学调试，不等同于正式驾驶考试标准。</p></section><p>完整数据流：相机实际渲染 → Python 处理像素 → 发布控制指令 → 后端运动学积分 → 下一帧传感器反馈。模型为低速教学仿真，噪声、碰撞与传感器范围都有明确简化。</p></main><script>
-const select=document.querySelector('#example'),code=document.querySelector('#code'),status=document.querySelector('#status');
-async function update(){code.textContent=(await(await fetch('/api/examples/'+select.value)).json()).code;}select.onchange=update;update();
-document.querySelector('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(code.textContent);status.textContent='代码已复制。';}catch{status.textContent='请在代码区手动选中复制。';}};
-document.querySelector('#load').onclick=async()=>{const r=await fetch('/api/load-example',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:select.value})});if(r.ok)location.href='/';else status.textContent='载入失败，请回到实验室重试。';};
-fetch('/api/scoring-rules').then(r=>r.json()).then(rules=>{for(const r of Object.values(rules)){const tr=document.createElement('tr');for(const v of[r.label,'−'+r.points,r.description]){const td=document.createElement('td');td.textContent=v;tr.append(td);}document.querySelector('#rules').append(tr);}});
-</script></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python 控制与传感器手册 · CARLAB</title>
+<style>
+:root{color-scheme:light;--ink:#282620;--muted:#625e54;--paper:#fdfbf7;--ground:#f5f2ec;--line:#e3ded4;--tint:#f0ece3;--accent:#963f2d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.7 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.wrap{width:min(1080px,calc(100% - 48px));margin:0 auto}
+.intro{padding:24px 0 18px}
+.back{font-size:13px}
+h1,h2,h3{line-height:1.35}
+h1{font-size:clamp(24px,4vw,36px);margin:12px 0 8px}
+h2{font-size:22px;margin:0 0 10px}
+h3{font-size:16px;margin:20px 0 8px}
+p{margin:8px 0;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:14px}
+nav a{padding:4px 0;font-size:13px;font-weight:600}
+main{padding:4px 0 48px}
+section{margin:16px 0;padding:clamp(14px,3vw,25px);border:1px solid var(--line);border-radius:11px;background:var(--paper);scroll-margin-top:12px}
+ul,ol{padding-left:1.4em}
+code,pre{font-family:"Cascadia Mono",Consolas,monospace}
+code{overflow-wrap:anywhere}
+pre{margin:10px 0 12px;padding:14px 16px;max-height:380px;overflow:auto;border:1px solid #ddd5c7;border-radius:7px;background:#f1ede4;font-size:13px;line-height:1.7;tab-size:4}
+pre code{overflow-wrap:normal}
+label,table th{font-weight:600}
+select,button{font:inherit}
+select{display:block;max-width:100%;padding:7px 10px;margin:6px 0;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:var(--paper)}
+button{cursor:pointer;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);padding:6px 11px;font-size:13px}
+button:hover:not(:disabled){background:var(--tint)}
+button.primary{color:white;background:var(--accent);border-color:var(--accent)}
+button.primary:hover:not(:disabled){background:#793326}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.actions,.code-heading{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.code-heading{justify-content:space-between;margin-top:14px}
+.code-heading h3{margin:0}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--tint)}
+.note{background:var(--tint);border-radius:7px;padding:9px 12px}
+@media(max-width:600px){.wrap{width:calc(100% - 24px)}.intro{padding-top:16px}th,td{padding:6px}pre{font-size:12px;padding:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap intro">
+    <a class="back" href="/">← 返回实验工作台</a>
+    <h1>Python 控制与传感器手册</h1>
+    <p>先运行一个例子，再改速度、角度或测距阈值，观察小车和传感器的变化。</p>
+    <nav aria-label="手册目录">
+      <a href="#examples">完整示例</a>
+      <a href="#drive">电机与舵机</a>
+      <a href="#camera">摄像头与图像</a>
+      <a href="#ultrasonic">超声波</a>
+      <a href="#adas">毫米波雷达</a>
+      <a href="#python">Python 常用方法</a>
+      <a href="#scoring">扣分规则</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="examples">
+    <h2>可直接运行的完整示例</h2>
+    <p>选择示例，点击「载入并返回实验室」，再点击「运行代码」。载入时会备份当前保存的代码，并设置对应实验的起点。也可以把下文的短例子复制到编辑器。</p>
+    <label for="example">示例程序</label>
+    <select id="example">
+      <optgroup label="入门">
+        <option value="drive_basics">低速行驶与转向</option>
+        <option value="camera_intro">打开摄像头并显示灰度图</option>
+        <option value="ultrasonic_intro">读取四向超声波</option>
+        <option value="ultrasonic_stop">超声波倒车停车</option>
+      </optgroup>
+      <optgroup label="完整实验">
+        <option value="lane_reference">视觉车道保持与分阶段显示</option>
+        <option value="parking_reference">已知车位的倒车入库</option>
+        <option value="acc_follow_reference">ACC 弯道跟车</option>
+        <option value="aeb_reference">AEB 制动</option>
+        <option value="lane_avoid_reference">施工绕行</option>
+      </optgroup>
+    </select>
+    <div class="actions">
+      <button id="load" class="primary" type="button" disabled>载入并返回实验室</button>
+      <button id="copy" type="button" data-copy="code" disabled>复制代码</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <pre><code id="code" aria-label="所选示例代码"></code></pre>
+  </section>
+
+  <section id="drive">
+    <h2>电机与舵机控制</h2>
+    <p>通过 <code>DriveCommand(speed_mps, steering_rad)</code> 一起发送电机的目标车速和舵机的前轮转角。用 <code>node.create_publisher("/vehicle/drive")</code> 建立发送接口，再调用 <code>drive.publish(...)</code>。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">参数</th><th scope="col">单位</th><th scope="col">怎么用</th></tr></thead>
+        <tbody>
+          <tr><td><code>speed_mps</code></td><td>米/秒</td><td><code>0.20</code> 低速前进，<code>-0.15</code> 倒车，<code>0.0</code> 停车。</td></tr>
+          <tr><td><code>steering_rad</code></td><td>弧度</td><td><code>math.radians(15)</code> 前轮左转 15°，<code>math.radians(-15)</code> 右转 15°，<code>0.0</code> 回正。车身转向还需要车辆行驶。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="code-heading"><h3>例子 · 低速行驶 4 秒后停车</h3><button type="button" data-copy="drive-code">复制代码</button></div>
+    <p>在「车道保持」实验运行。先用 <code>STEERING_DEG = 0</code> 测直行，再改成 <code>15</code> 或 <code>-15</code> 比较轨迹。</p>
+    <pre><code id="drive-code" data-python="drive">import math
+from smartcar_sim import Node, DriveCommand
+
+node = Node("drive_demo")
+drive = node.create_publisher("/vehicle/drive")
+SPEED = 0.20
+STEERING_DEG = 0
+
+def control():
+    if node.time &gt;= 4.0:
+        drive.publish(DriveCommand(speed_mps=0.0, steering_rad=0.0))
+        return
+
+    angle = math.radians(STEERING_DEG)
+    drive.publish(DriveCommand(speed_mps=SPEED, steering_rad=angle))
+
+node.create_timer(0.05, control)
+node.spin()</code></pre>
+    <p class="note">定时器每 0.05 仿真秒刷新一次指令。运行 4 秒后，例子会持续发零速指令。点击「停止」可结束程序。超过 0.5 仿真秒未收到新指令时，车辆也会减速停车。默认最高前进 3 m/s、最高倒车 1 m/s、最大前轮转角 ±30°。在「控制与设备」可以对照请求值、限幅值和实际值。</p>
+    <details>
+      <summary>查看限速、转向响应及本次指令记录</summary>
+      <p>实际速度和前轮转角会随加速度限制和执行机构响应逐渐变化。可在实验停止后通过「车辆参数」调整。高速过弯效果与弯道半径、抓地力及控制指令有关。</p>
+      <p><a href="/api/control-trace" target="_blank" rel="noopener">查看本次车辆指令记录和代码指纹</a></p>
+    </details>
+  </section>
+
+  <section id="camera">
+    <h2>摄像头与图像显示</h2>
+    <p>用 <code>node.camera("front").open()</code> 打开前摄像头，后摄像头用 <code>"rear"</code>。调用 <code>close()</code> 后结束该摄像头的采样。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">方法或字段</th><th scope="col">用途</th></tr></thead>
+        <tbody>
+          <tr><td><code>camera.configure(width=320, height=240, fps=15, fov=70)</code></td><td>设置分辨率、每秒帧数和水平视场角（度）。也可设置 <code>pitch</code>（向下俯仰角，度）、<code>height_m</code>（安装高度，米）和 <code>noise</code>（图像噪声幅度，默认 0）。</td></tr>
+          <tr><td><code>/camera/front/image</code>、<code>/camera/rear/image</code></td><td>相机话题。回调收到 <code>CameraFrame</code>，其中 <code>frame.image</code> 是 OpenCV 使用的 BGR <code>uint8</code> 数组，<code>frame.time</code> 是采集时刻，<code>frame.frame_id</code> 是帧号，<code>frame.camera</code> 是设备名，<code>frame.config</code> 是当帧相机参数。</td></tr>
+          <tr><td><code>node.show_image(title, image, frame_id=0, camera="front")</code></td><td>在「感知」更新一张处理图。传入来源帧号和相机名后，可点「同帧原图」。连续提交时，面板显示最新输出。</td></tr>
+          <tr><td><code>node.show_pipeline(stages, frame_id, camera="front", metrics=None)</code></td><td>用字典一次提交同一帧的 1～8 张处理图。字典的键是阶段名称，值是图像数组，网页按字典顺序展示。<code>metrics</code> 可记录额外计算指标。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="code-heading"><h3>例子 · 展示灰度图和二值化图</h3><button type="button" data-copy="camera-code">复制代码</button></div>
+    <pre><code id="camera-code" data-python="camera">import cv2
+from smartcar_sim import Node
+
+node = Node("camera_demo")
+SHOW_STAGES = True
+
+def on_image(frame):
+    gray = cv2.cvtColor(frame.image, cv2.COLOR_BGR2GRAY)
+    _, binary = cv2.threshold(gray, 185, 255, cv2.THRESH_BINARY)
+
+    if SHOW_STAGES:
+        node.show_pipeline(
+            {"灰度图": gray, "二值化图": binary},
+            frame.frame_id,
+            camera=frame.camera,
+        )
+    else:
+        node.show_image("我的二值化图", binary, frame.frame_id, camera=frame.camera)
+
+node.create_subscription("/camera/front/image", on_image)
+node.camera("front").open()
+node.spin()</code></pre>
+    <p>使用灰度、二值或 BGR 彩色图像数组，单张图的宽高最多为 1920×1080。<code>SHOW_STAGES</code> 为 <code>True</code> 时，在「感知」点击「冻结并展开流程」对照原图和各阶段。将它改为 <code>False</code> 可练习单图回显。<code>185</code> 是二值化阈值，可以修改后比较画面。</p>
+    <p><a href="/api/vision-source" target="_blank" rel="noopener">查看车道保持示例使用的视觉处理源码</a></p>
+  </section>
+
+  <section id="ultrasonic">
+    <h2>超声波测距</h2>
+    <p>用 <code>node.ultrasonic("rear").open()</code> 开启后方测距。设备名有 <code>front</code>、<code>rear</code>、<code>left</code>、<code>right</code> 四种。订阅 <code>/ultrasonic/ranges</code> 后，每次收到的是各开启方向的测量列表。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">字段</th><th scope="col">含义</th></tr></thead>
+        <tbody>
+          <tr><td><code>sensor</code></td><td>测量方向，可以按名称挑出想用的传感器。</td></tr>
+          <tr><td><code>distance_m</code></td><td>距离，单位米。当前仿真量程约 0.03–3.00 米。</td></tr>
+          <tr><td><code>valid</code></td><td><code>True</code> 表示量程内有回波。收到 <code>False</code> 表示这一帧在量程内无回波。</td></tr>
+          <tr><td><code>time</code></td><td>采样仿真秒，可以用 <code>node.time - reading["time"]</code> 判断数据是否过期。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="code-heading"><h3>例子 · 读取后超声波</h3><button type="button" data-copy="ultrasonic-code">复制代码</button></div>
+    <pre><code id="ultrasonic-code" data-python="ultrasonic">from smartcar_sim import Node
+
+node = Node("ultrasonic_demo")
+
+def on_ranges(readings):
+    for reading in readings:
+        if reading["sensor"] == "rear":
+            if reading["valid"]:
+                node.log(f"后方距离 {reading['distance_m']:.2f} m")
+            else:
+                node.log("后方量程内无回波")
+
+node.create_subscription("/ultrasonic/ranges", on_ranges)
+node.ultrasonic("rear").open()
+node.spin()</code></pre>
+    <p>把两处 <code>"rear"</code> 换成 <code>"front"</code> 就能改读前方。<code>node.ultrasonic("rear").close()</code> 会关闭后方设备，后续列表里会省略该方向。</p>
+    <p class="note">让小车根据测距行驶时，先确认最近收到过新数据。可以用 0.35 仿真秒作超时阈值。尚未收到数据、设备关闭或数据过期时，发零速指令等待。想观察测距触发制动，可载入「超声波倒车停车」。</p>
+  </section>
+
+  <section id="adas">
+    <h2>毫米波雷达</h2>
+    <p>在 ACC 跟车、AEB 制动或施工避障实验，用 <code>node.radar("front").open()</code> 开启仿真前向雷达，订阅 <code>/radar/front/detections</code>。默认采样频率 10 Hz、水平视场 70°、量程 8 米。可在实验开始前切换挑战模式，观察延迟、噪声和短时漏检。</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">字段</th><th scope="col">含义</th></tr></thead>
+        <tbody>
+          <tr><td><code>frame["frame_id"]</code>、<code>frame["time"]</code></td><td>雷达采样帧号和采样仿真秒。</td></tr>
+          <tr><td><code>frame["detections"]</code></td><td>当前帧的回波列表。空列表表示这一帧没有检测到目标。</td></tr>
+          <tr><td><code>hit["range_m"]</code></td><td>从雷达到回波位置的距离，单位米。</td></tr>
+          <tr><td><code>hit["azimuth_rad"]</code></td><td>方位角，单位弧度。正值在左侧，负值在右侧，可以用 <code>math.degrees(...)</code> 转为度。</td></tr>
+          <tr><td><code>hit["range_rate_mps"]</code></td><td>沿雷达视线的距离变化率，单位 m/s。负值表示距离正在缩短，正值表示距离正在拉长。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="code-heading"><h3>例子 · 读取前向雷达回波</h3><button type="button" data-copy="radar-code">复制代码</button></div>
+    <p>先在工作台选择「ACC 跟车」再运行，到「雷达」看回波位置，到「运行日志」看数值。</p>
+    <pre><code id="radar-code" data-python="radar">import math
+from smartcar_sim import Node
+
+node = Node("radar_demo")
+
+def on_radar(frame):
+    if not frame["detections"]:
+        node.log(f"雷达 #{frame['frame_id']} 本帧无回波")
+        return
+
+    for hit in frame["detections"]:
+        angle = math.degrees(hit["azimuth_rad"])
+        node.log(
+            f"距离 {hit['range_m']:.2f} m，方位 {angle:+.1f}°，"
+            f"距离变化率 {hit['range_rate_mps']:+.2f} m/s"
+        )
+
+node.create_subscription("/radar/front/detections", on_radar)
+node.radar("front").open()
+node.spin()</code></pre>
+    <p>在雷达回调里发布控制指令会自动记录来源帧号。如果先保存雷达数据，再在定时器里发布，可以加 <code>radar_frame_id=frame["frame_id"]</code>，并先确认样本未过期。用 <code>node.radar("front").close()</code> 可以关闭雷达。</p>
+    <p class="note">跟车实验看车距和平顺性，制动实验看触发时刻和停车余量，施工绕行在 START 和 END 之间允许借相邻车道。完整效果可通过上方对应参考程序验证。</p>
+  </section>
+
+  <section id="python">
+    <h2>Python 常用方法</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">方法或属性</th><th scope="col">什么时候用</th></tr></thead>
+        <tbody>
+          <tr><td><code>node = Node("my_code")</code></td><td>在网页运行的 Python 程序中连接小车。发送车辆指令后，节点名会出现在「控制与设备」的控制来源中。</td></tr>
+          <tr><td><code>node.create_subscription(topic, function)</code></td><td>把收到的数据交给你写的函数。例如，程序收到新相机帧时，会调用 <code>on_image(frame)</code>。</td></tr>
+          <tr><td><code>node.create_timer(0.05, control)</code></td><td>每 0.05 仿真秒执行一次 <code>control()</code>。这里传函数名，括号留给平台调用时加。</td></tr>
+          <tr><td><code>node.spin()</code></td><td>放在程序末尾，持续接收传感器数据并触发定时器。</td></tr>
+          <tr><td><code>node.close()</code></td><td>结束与小车的连接，同时发送零速指令。也可以用网页「停止」结束程序。</td></tr>
+          <tr><td><code>node.time</code>、<code>node.log(text)</code></td><td>读取当前仿真时间，或把文字显示在网页「运行日志」。实验暂停时仿真时间停止增长。</td></tr>
+          <tr><td><code>/vehicle/state</code></td><td>本车后轴位置 <code>x</code>、<code>y</code>（米），航向 <code>yaw</code>（弧度），实际 <code>speed_mps</code>、<code>steering_rad</code>、<code>distance_m</code> 和 <code>time</code>。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>复制例子时请把顶部的 <code>import</code> 和末尾的 <code>node.spin()</code> 一起复制。调试「车不走」时，先看有没有非零速度指令，再看「运行日志」有没有错误。</p>
+  </section>
+
+  <section id="scoring">
+    <h2>车道保持与倒库的扣分规则</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">项目</th><th scope="col">扣分</th><th scope="col">触发条件</th></tr></thead>
+        <tbody id="rules"></tbody>
+      </table>
+    </div>
+    <p id="rule-status" role="status" hidden></p>
+    <p>练习分从 100 分开始，最低 0 分。结果面板会记录触发原因、扣分和仿真时间。</p>
+  </section>
+</main>
+
+<script>
+const select = document.querySelector('#example');
+const code = document.querySelector('#code');
+const status = document.querySelector('#status');
+const load = document.querySelector('#load');
+const copy = document.querySelector('#copy');
+
+async function updateExample() {
+  const selected = select.value;
+  load.disabled = copy.disabled = true;
+  code.textContent = '';
+  status.textContent = '正在读取示例…';
+  try {
+    const response = await fetch('/api/examples/' + encodeURIComponent(selected));
+    if (!response.ok) throw new Error('请检查本机服务连接。');
+    const data = await response.json();
+    if (selected !== select.value) return;
+    code.textContent = data.code;
+    status.textContent = '';
+    load.disabled = copy.disabled = false;
+  } catch (error) {
+    if (selected === select.value) status.textContent = '读取示例失败。' + error.message;
+  }
+}
+select.addEventListener('change', updateExample);
+updateExample();
+
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.addEventListener('click', async () => {
+    const source = document.getElementById(button.dataset.copy);
+    const label = button.textContent;
+    try {
+      await navigator.clipboard.writeText(source.textContent);
+      button.textContent = '已复制';
+      setTimeout(() => { button.textContent = label; }, 1400);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(source);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = '已选中，按 Ctrl+C';
+      setTimeout(() => { button.textContent = label; }, 2400);
+    }
+  });
+}
+
+load.addEventListener('click', async () => {
+  load.disabled = select.disabled = true;
+  status.textContent = '正在载入示例…';
+  try {
+    const response = await fetch('/api/load-example', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({name: select.value}),
+    });
+    if (!response.ok) {
+      const data = await response.json();
+      throw new Error(data.detail || '请检查本机服务连接。');
+    }
+    location.href = '/';
+  } catch (error) {
+    status.textContent = '载入失败。' + error.message;
+    load.disabled = select.disabled = false;
+  }
+});
+
+fetch('/api/scoring-rules')
+  .then(response => {
+    if (!response.ok) throw new Error('读取扣分规则失败。');
+    return response.json();
+  })
+  .then(rules => {
+    const table = document.querySelector('#rules');
+    for (const rule of Object.values(rules)) {
+      const row = table.insertRow();
+      for (const value of [rule.label, '−' + rule.points, rule.description]) {
+        row.insertCell().textContent = value;
+      }
+    }
+  })
+  .catch(() => {
+    const feedback = document.querySelector('#rule-status');
+    feedback.hidden = false;
+    feedback.textContent = '暂时无法读取扣分规则，请刷新重试。';
+  });
+</script>
+</body>
+</html>

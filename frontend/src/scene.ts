@@ -3,7 +3,9 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { displayPose, type CarPose, type MotionSnapshot } from './render-motion';
 
-type CaptureState = { epoch: string; tick: number; time: number; car: CarPose };
+export type SceneSpec = { id: string; map_id: string; length_m: number };
+type ActorPose = { id: string; kind: 'vehicle' | 'cone' | 'barrier' | 'zone_entry' | 'zone_exit'; x: number; y: number; yaw: number; speed: number };
+type CaptureState = { epoch: string; capture_generation: number; tick: number; time: number; car: CarPose; actors: ActorPose[] };
 
 export class World {
   renderer: THREE.WebGLRenderer;
@@ -24,7 +26,11 @@ export class World {
   private busy: Record<string, boolean> = {};
   private lastCapture: Record<string, number> = {};
   private mapVersion = 0;
-  private mapExperiment = '';
+  private mapSpec?: SceneSpec;
+  private actorTemplates: Partial<Record<ActorPose['kind'], THREE.Object3D>> = {};
+  private actorMeshes = new Map<string, THREE.Object3D>();
+  private actorMotions = new Map<string, MotionSnapshot[]>();
+  private displayedActors: ActorPose[] = [];
   private noiseState = 1234567;
   private captures: (camera: string, meta: any, rgb: Uint8Array) => void;
   private deviceCameras: Record<string, THREE.PerspectiveCamera> = {};
@@ -43,11 +49,22 @@ export class World {
     if (!next?.car) return;
     if (!previous || next.epoch !== previous.epoch || next.time < previous.time || !next.running) {
       this.motion = [];
+      this.actorMotions.clear();
     }
     const last = this.motion[this.motion.length - 1];
     if (!last || next.tick !== previous?.tick || next.epoch !== previous?.epoch) {
-      this.motion.push({ time: next.time, arrivedAt: performance.now(), car: { ...next.car } });
+      const arrivedAt = performance.now();
+      this.motion.push({ time: next.time, arrivedAt, car: { ...next.car } });
       while (this.motion.length > 16) this.motion.shift();
+      for (const actor of (next.adas?.actors || []) as ActorPose[]) {
+        if (actor.kind !== 'vehicle') continue;
+        const history = this.actorMotions.get(actor.id) || [];
+        history.push({ time: next.time, arrivedAt, car: {
+          ...actor, speed_mps: actor.speed, steering_rad: 0, distance_m: 0,
+        } });
+        while (history.length > 16) history.shift();
+        this.actorMotions.set(actor.id, history);
+      }
     }
   }
 
@@ -106,6 +123,19 @@ export class World {
         node.material = node.material.clone(); this.leds[node.name.split('_').pop()!] = node;
       }
     });
+    const lead = gltf.scene.clone();
+    lead.traverse(node => {
+      if (!(node instanceof THREE.Mesh)) return;
+      const tint = (material: THREE.Material) => {
+        if (!(material instanceof THREE.MeshStandardMaterial) ||
+            !['teal','teal_dark'].includes(material.name)) return material;
+        const copy = material.clone();
+        copy.color.set(material.name === 'teal' ? '#d2863d' : '#73502a');
+        return copy;
+      };
+      node.material = Array.isArray(node.material) ? node.material.map(tint) : tint(node.material);
+    });
+    this.actorTemplates.vehicle = lead;
     this.ready = true;
   }
 
@@ -120,13 +150,21 @@ export class World {
     materials.forEach(m => m.dispose());
   }
 
-  async loadMap(experiment: string) {
+  async loadMap(spec: SceneSpec) {
     const version = ++this.mapVersion;
-    const gltf = await new GLTFLoader().loadAsync(`/assets/${experiment === 'lane' ? 'track' : 'parking'}.glb?v=1.3.0`);
+    const loader = new GLTFLoader();
+    const workZone = spec.id === 'lane_avoid' && !this.actorTemplates.cone
+      ? Promise.all((['cone','barrier','zone_entry','zone_exit'] as const).map(async kind => {
+          const model=await loader.loadAsync(`/assets/workzone_${kind}.glb`);
+          this.actorTemplates[kind]=model.scene;
+        }))
+      : Promise.resolve(undefined);
+    const revision=spec.map_id==='riverside' ? 'acc-circuit' : '1.5.0';
+    const [gltf] = await Promise.all([loader.loadAsync(`/assets/${spec.map_id}.glb?v=${revision}`), workZone]);
     if (version !== this.mapVersion) { this.disposeMap(gltf.scene); return; }
     if (this.map) { this.scene.remove(this.map); this.disposeMap(this.map); }
     this.map = gltf.scene;
-    const flatMaterials = new Set(['asphalt', 'line_white', 'bay_fill', 'lawn', 'lawn_light', 'path', 'soil', 'water']);
+    const flatMaterials = new Set(['river_asphalt','test_asphalt','river_teal','asphalt', 'line_white', 'bay_fill', 'lawn', 'lawn_light', 'path', 'soil', 'water']);
     this.map.traverse((node: any) => {
       if (!node.isMesh) return;
       const materials: THREE.Material[] = Array.isArray(node.material) ? node.material : [node.material];
@@ -140,7 +178,17 @@ export class World {
       }
     });
     this.scene.add(this.map);
-    this.mapExperiment = experiment;
+    this.mapSpec = spec;
+    const mood = spec.map_id === 'riverside' ? '#b9ced3' : spec.map_id === 'braking_lab' ? '#d8cbb8' : '#c5d7dc';
+    (this.scene.background as THREE.Color).set(mood);
+    (this.scene.fog as THREE.Fog).color.set(mood);
+    const length = spec.map_id==='riverside' ? 0 : spec.length_m;
+    const extent = length > 0 ? length*.63 : 12;
+    this.sun.position.set(-6+length/2,14,8);
+    this.sun.target.position.set(length/2,0,0);
+    this.scene.add(this.sun.target);
+    Object.assign(this.sun.shadow.camera,{left:-extent,right:extent});
+    this.sun.shadow.camera.updateProjectionMatrix();
     this.shadowDirty = true;
     this.mode = 'follow';
   }
@@ -149,15 +197,47 @@ export class World {
     const { width, height } = this.host.getBoundingClientRect();
     if (width <= 0 || height <= 0) return;
     this.renderer.setSize(width, height);
-    this.camera.aspect = width / height; this.camera.updateProjectionMatrix();
+    this.camera.aspect = width / height;
+    this.camera.updateProjectionMatrix();
+    if (this.mode === 'overview') this.setView('overview');
   }
 
   setView(mode: string) {
     this.mode = mode;
     if (mode === 'overview') {
-      this.camera.position.set(9, 12, 12); this.controls.target.set(0, 0, 0);
+      const length = this.mapSpec?.map_id==='riverside' ? 0 : this.mapSpec?.length_m || 0;
+      const scale = Math.max(1, 1.55 / this.camera.aspect) * (this.mapSpec?.id === 'parking' ? .58 : 1);
+      if (length) {
+        this.camera.position.set(length/2+length*.17*scale, length*.54*scale, length*.68*scale);
+        this.controls.target.set(length/2,0,0);
+      } else {
+        this.camera.position.set(9.6 * scale, 13 * scale, 13 * scale);
+        this.controls.target.set(0, 0, 0);
+      }
     } else if (mode === 'top') {
-      this.camera.position.set(0, 16, .001); this.controls.target.set(0, 0, 0);
+      const length = this.mapSpec?.map_id==='riverside' ? 0 : this.mapSpec?.length_m || 0;
+      this.camera.position.set(length/2, length ? Math.max(14,length * .78 / this.camera.aspect) : 16, .001);
+      this.controls.target.set(length/2, 0, 0);
+    }
+  }
+
+  private positionActors(actors: ActorPose[]) {
+    const ids = new Set(actors.map(actor => actor.id));
+    for (const [id, node] of this.actorMeshes) {
+      if (!ids.has(id)) { this.scene.remove(node); this.actorMeshes.delete(id); }
+    }
+    for (const actor of actors) {
+      let node = this.actorMeshes.get(actor.id);
+      if (!node) {
+        node = this.actorTemplates[actor.kind]?.clone();
+        if (!node) continue;
+        node.name = actor.id;
+        node.traverse(child => { if (child instanceof THREE.Mesh) { child.castShadow = false; child.receiveShadow = true; } });
+        this.actorMeshes.set(actor.id,node);
+        this.scene.add(node);
+      }
+      node.position.set(actor.x,0,-actor.y);
+      node.rotation.y=actor.yaw;
     }
   }
 
@@ -191,6 +271,13 @@ export class World {
       this.renderedEpoch = state.epoch;
       const c = (state.running ? displayPose(this.motion, now) : undefined) || { ...state.car };
       this.displayedCar = c;
+      const actors = this.mapSpec?.id === state.experiment && state.adas
+        ? [...state.adas.actors,...state.adas.markers] as ActorPose[] : [];
+      this.displayedActors = actors.map(actor => {
+        const pose = state.running && displayPose(this.actorMotions.get(actor.id) || [],now);
+        return pose ? { ...actor, x:pose.x, y:pose.y, yaw:pose.yaw } : actor;
+      });
+      this.positionActors(this.displayedActors);
       this.pose(c); this.steering(c.steering_rad);
       const distanceDelta = epochChanged ? 0 : c.distance_m - this.previousDistance;
       this.previousDistance = c.distance_m;
@@ -201,20 +288,21 @@ export class World {
         material.emissiveIntensity = state.devices[name]?.enabled ? 1 : .05;
       }
       if (this.mode === 'follow') {
-        const target = new THREE.Vector3(c.x + Math.cos(c.yaw) * .18, .13, -c.y - Math.sin(c.yaw) * .18);
+        const lookAhead=state.experiment==='acc_follow' || state.experiment==='aeb' ? .82 : .18;
+        const target = new THREE.Vector3(c.x + Math.cos(c.yaw) * lookAhead, .13, -c.y - Math.sin(c.yaw) * lookAhead);
         const pos = target.clone().add(new THREE.Vector3(-Math.cos(c.yaw) * 1.18 + Math.sin(c.yaw) * .65, 1, Math.sin(c.yaw) * 1.18 + Math.cos(c.yaw) * .65));
         const blend = epochChanged ? 1 : 1 - Math.exp(-9 * elapsed);
         this.camera.position.lerp(pos, blend); this.controls.target.lerp(target, blend);
       }
       this.controls.update(elapsed);
       this.bakeCampusShadow();
-      if (this.ready && this.map && this.mapExperiment === state.experiment) {
+      if (this.ready && this.map && this.mapSpec?.id === state.experiment && !document.hidden && state.result !== 'paused') {
         for (const [name, device] of Object.entries(state.devices) as [string, any][]) {
           const period = 1000 / device.fps;
           if (device.enabled && !this.busy[name] && now - (this.lastCapture[name] || 0) >= period) {
             this.lastCapture[name] = now - ((now - (this.lastCapture[name] || 0)) % period);
             // Only the authoritative snapshot supplies sensor transforms and timestamps.
-            this.capture(name, { ...device }, { epoch: state.epoch, tick: state.tick, time: state.time, car: { ...state.car } }).catch(console.error);
+            this.capture(name, { ...device }, { epoch: state.epoch, capture_generation: state.capture_generation, tick: state.tick, time: state.time, car: { ...state.car }, actors }).catch(console.error);
           }
         }
       }
@@ -244,15 +332,17 @@ export class World {
       // All scene mutations are synchronous. No awaited callback can snap the visible car.
       try {
         this.pose(c); this.steering(c.steering_rad);
+        this.positionActors(state.actors);
         this.renderer.setRenderTarget(target); this.renderer.render(this.scene, camera);
         this.renderer.setRenderTarget(previousTarget);
         readback = this.renderer.readRenderTargetPixelsAsync(target, 0, 0, d.width, d.height, rgba);
       } finally {
         this.renderer.setRenderTarget(previousTarget);
         if (this.displayedCar) { this.pose(this.displayedCar); this.steering(this.displayedCar.steering_rad); }
+        this.positionActors(this.displayedActors);
       }
       await readback;
-      if (this.latestState?.epoch !== state.epoch || !this.latestState.devices[name].enabled) return;
+      if (this.latestState?.epoch !== state.epoch || this.latestState.capture_generation !== state.capture_generation || this.latestState.result === 'paused' || document.hidden || !this.latestState.devices[name].enabled) return;
       const rgb = new Uint8Array(d.width * d.height * 3);
       for (let y = 0; y < d.height; y++) for (let x = 0; x < d.width; x++) {
         const from = ((d.height - 1 - y) * d.width + x) * 4, to = (y * d.width + x) * 3;
@@ -263,7 +353,7 @@ export class World {
           rgb[to + k] = Math.max(0, Math.min(255, rgba[from + k] + ((this.noiseState / 4294967296) - .5) * d.noise * 3.46));
         }
       }
-      this.captures(name, { epoch: state.epoch, tick: state.tick, time: state.time, width: d.width, height: d.height, camera: name, config: { fov: d.fov, pitch: d.pitch, height_m: d.height_m } }, rgb);
+      this.captures(name, { epoch: state.epoch, capture_generation: state.capture_generation, tick: state.tick, time: state.time, width: d.width, height: d.height, camera: name, config: { fov: d.fov, pitch: d.pitch, height_m: d.height_m } }, rgb);
     } finally { this.busy[name] = false; }
   }
 }

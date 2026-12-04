@@ -19,9 +19,11 @@ import urllib.request
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.3.1'
+VERSION = '1.5.0'
 EXAMPLES = ('camera_intro', 'lane_template', 'lane_reference', 'parking_template',
-            'parking_reference', 'ultrasonic_intro', 'drive_basics', 'ultrasonic_stop')
+            'parking_reference', 'ultrasonic_intro', 'drive_basics', 'ultrasonic_stop',
+            'acc_follow_template','aeb_template','lane_avoid_template',
+            'acc_follow_reference','aeb_reference','lane_avoid_reference')
 SAVED_CODE = '# CARLAB release persistence verification\nprint("Saved after a clean deployment")\n'
 OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 HIDDEN = {'creationflags': subprocess.CREATE_NO_WINDOW} if os.name == 'nt' else {}
@@ -312,7 +314,9 @@ def main():
         evidence.update(pip_check='passed', launcher_check='passed')
         base = f'http://127.0.0.1:{port}'
         routes = {}
-        for path in ('/', '/learn', '/api/guide', '/assets/car.glb', '/assets/track.glb', '/assets/parking.glb'):
+        for path in ('/', '/learn', '/api/guide', '/assets/car.glb', '/assets/track.glb', '/assets/parking.glb',
+                     '/assets/riverside.glb','/assets/braking_lab.glb','/assets/workzone_cone.glb','/assets/workzone_barrier.glb',
+                     '/assets/workzone_zone_entry.glb','/assets/workzone_zone_exit.glb'):
             with OPENER.open(base + path, timeout=10) as response:
                 data = response.read()
                 require(response.status == 200 and data, '发行资源不可用：' + path)

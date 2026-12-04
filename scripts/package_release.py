@@ -14,10 +14,11 @@ STUDENT_INPUTS = [
     'launcher.py', 'runtime_probe.py', '启动实验室.bat', '关闭实验室.bat', '检查运行环境.bat',
     '学生部署说明.html', '学生快速开始.txt', 'requirements.txt', 'requirements-lock.txt',
     'LICENSE', 'THIRD_PARTY_NOTICES.md', 'backend', 'examples', 'frontend/dist', 'wheelhouse',
-    'docs/使用指南.html', 'docs/控制与传感器实验.html', 'docs/视觉处理说明.md',
+    'docs/使用指南.html', 'docs/控制与传感器实验.html', 'docs/视觉处理说明.md', 'docs/ADAS实验.md',
 ]
 BLENDER_INPUTS = [
-    'assets-source', 'backend/smartcar_sim/track.py', 'scripts/build_assets.py',
+    'assets-source', 'backend/smartcar_sim/track.py', 'backend/smartcar_sim/scenario_data.py','backend/smartcar_sim/acc_track.py',
+    'scripts/build_assets.py','scripts/build_adas_assets.py',
     'docs/ASSET_GUIDE.md', 'frontend/public/assets', 'LICENSE',
 ]
 SOURCE_INPUTS = [
@@ -53,10 +54,12 @@ def bundle(filename, inputs, student=False):
         if student:
             version = json.loads((ROOT / 'frontend/package.json').read_text(encoding='utf-8'))['version']
             track = json.loads((ROOT / 'frontend/dist/assets/asset-metadata.json').read_text(encoding='utf-8'))['track']
+            adas = json.loads((ROOT / 'frontend/dist/assets/adas-metadata.json').read_text(encoding='utf-8'))
             manifest = {
                 'version': version, 'edition': 'student', 'platform': 'Windows x64', 'python': '3.12',
                 'offline_dependencies': True,
                 'map': {key: track[key] for key in ('id', 'geometry_sha256')},
+                'adas_maps': {key:adas[key]['geometry_sha256'] for key in ('riverside','braking_lab')},
                 'files': {relative: {'size': file.stat().st_size, 'sha256': digest(file)} for relative, file in entries.items()},
             }
             archive.writestr('CARLAB/release-manifest.json', json.dumps(manifest, ensure_ascii=False, indent=2).encode('utf-8'))
